@@ -1,1 +1,2 @@
-(function(){try{var t=localStorage.getItem("academic-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}catch(e){}})();
+/* Legacy theme script: the public portfolio uses its light palette only. */
+(function(){document.documentElement.removeAttribute("data-theme");})();

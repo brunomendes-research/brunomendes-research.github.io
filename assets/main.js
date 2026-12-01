@@ -1,34 +1,16 @@
-/* Progressive enhancement: theme, mobile navigation and section tracking. */
+/* Progressive enhancement: mobile navigation and section tracking. */
 (function () {
   "use strict";
   const root = document.documentElement;
   const header = document.getElementById("site-header");
-  const theme = document.getElementById("theme-toggle");
   const menu = document.getElementById("menu-toggle");
   const nav = document.getElementById("main-nav");
-  if (!header || !theme || !menu || !nav) return;
-  const system = window.matchMedia("(prefers-color-scheme: dark)");
+  if (!header || !menu || !nav) return;
   const compact = window.matchMedia("(max-width: 1080px)");
   const navLinks = Array.from(nav.querySelectorAll("a[href^='#']"));
   const sections = navLinks.map(link => document.getElementById(link.hash.slice(1))).filter(Boolean);
   root.classList.add("js-ready");
-  theme.hidden = false;
   menu.hidden = false;
-  function currentTheme() { return root.dataset.theme || (system.matches ? "dark" : "light"); }
-  function updateTheme() {
-    const current = currentTheme();
-    const next = current === "dark" ? "light" : "dark";
-    theme.dataset.next = next;
-    theme.querySelector(".theme-label").textContent = next === "light" ? "Light mode" : "Dark mode";
-    theme.setAttribute("aria-label", "Switch to " + next + " theme");
-    const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.content = current === "dark" ? "#0c1420" : "#f7f9fc";
-  }
-  theme.addEventListener("click", () => {
-    root.dataset.theme = currentTheme() === "dark" ? "light" : "dark";
-    try { localStorage.setItem("academic-theme", root.dataset.theme); } catch (_) {}
-    updateTheme();
-  });
   function headerOffset() {
     const rowHeight = Math.max(68, Math.ceil(header.getBoundingClientRect().height));
     if (!nav.classList.contains("is-open")) root.style.setProperty("--header-height", rowHeight + "px");
@@ -69,12 +51,11 @@
     requestAnimationFrame(() => { pending = false; activeSection(); });
   }
   function resize() { if (!compact.matches) setMenu(false, false); headerOffset(); requestActive(); }
-  if (system.addEventListener) system.addEventListener("change", updateTheme);
   if (compact.addEventListener) compact.addEventListener("change", resize);
   window.addEventListener("resize", resize, {passive:true});
   window.addEventListener("scroll", requestActive, {passive:true});
   if ("ResizeObserver" in window) new ResizeObserver(() => { headerOffset(); requestActive(); }).observe(header);
   const year = document.getElementById("year");
   if (year) year.textContent = new Date().getFullYear();
-  updateTheme(); resize(); activeSection();
+  resize(); activeSection();
 })();
