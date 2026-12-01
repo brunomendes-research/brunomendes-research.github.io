@@ -185,3 +185,42 @@ nav a[aria-current="location"]::after,nav a:hover::after { transform:scaleX(1); 
   html { scroll-behavior:auto; }
   *,*::before,*::after { transition:none!important; animation:none!important; }
 }
+
+/* v3: consistent academic outputs and responsive refinements */
+.output-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0 0 36px}
+.output-summary>div{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 20px;min-width:0}
+.output-summary strong{font-size:30px;line-height:1.1;letter-spacing:-.04em;color:var(--accent)}
+.output-summary span{color:var(--muted);font-size:13px;font-weight:600}
+.output-group{margin-top:36px}
+.output-group>.subheading{font-size:clamp(18px,1.8vw,22px);margin:0 0 15px;letter-spacing:-.02em}
+.output-list,.conference-list{display:grid;gap:14px}
+.output-list>.publication{margin:0;padding:clamp(20px,2.8vw,32px);grid-template-columns:minmax(86px,110px) minmax(0,1fr);gap:24px}
+.pub-content,.conference-content{min-width:0;overflow-wrap:anywhere}
+.pub-content h4{font-size:clamp(20px,2vw,25px);margin:0 0 10px;letter-spacing:-.025em;line-height:1.35}
+.publication-links{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:17px}
+.publication .doi{margin-top:12px;line-height:1.6}
+.publication .doi>span{color:var(--muted);text-transform:uppercase}
+.conference-card{display:grid;grid-template-columns:minmax(86px,110px) minmax(0,1fr);gap:24px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:clamp(18px,2.4vw,27px);min-width:0}
+.conference-date{display:flex;flex-direction:column;gap:5px;color:var(--muted);font-size:13px;line-height:1.4}
+.conference-year{color:var(--accent);font-size:27px;font-weight:750;letter-spacing:-.04em;line-height:1.1}
+.conference-event{color:var(--accent);font-size:12px;font-weight:650;line-height:1.5;margin:0 0 6px}
+.conference-content h4{font-size:clamp(17px,1.55vw,21px);margin:0 0 7px;line-height:1.4;letter-spacing:-.015em}
+.conference-details{font-size:14px;color:var(--muted);margin:0}
+.conference-link{display:inline-block;font-size:13px;font-weight:650;padding:5px 0;margin-top:4px}
+.publication-note{max-width:100ch}
+.contact-links a,.project-footer a{overflow-wrap:anywhere}
+.header-controls{flex-shrink:0}
+.brand-text{min-width:0}
+@media (max-width:760px){
+.output-summary{gap:8px;margin-bottom:28px}
+.output-summary>div{display:block;padding:12px}
+.output-summary strong{display:block;margin-bottom:6px;font-size:26px}
+.output-summary span{display:block;font-size:11px;line-height:1.45}
+.output-group{margin-top:28px}
+.output-list>.publication,.conference-card{grid-template-columns:1fr;gap:12px}
+.pub-year,.conference-date{display:flex;flex-direction:row;align-items:baseline;gap:10px;flex-wrap:wrap}
+.pub-year small{margin:0}
+.conference-year{font-size:24px}
+.publication-links{gap:10px}
+}
+@media(max-width:345px){.output-summary>div{padding:10px 7px}.header-inner{gap:8px}.header-controls{gap:4px}.brand-text{max-width:110px;overflow-wrap:anywhere}}
