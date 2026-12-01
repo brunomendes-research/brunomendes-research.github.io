@@ -1,8 +1,9 @@
-/* Progressive enhancement: mobile navigation and section tracking. */
+/* Progressive enhancement: manual theme selection, mobile navigation and section tracking. */
 (function () {
   "use strict";
   const root = document.documentElement;
   const header = document.getElementById("site-header");
+  const theme = document.getElementById("theme-toggle");
   const menu = document.getElementById("menu-toggle");
   const nav = document.getElementById("main-nav");
   if (!header || !menu || !nav) return;
@@ -10,7 +11,24 @@
   const navLinks = Array.from(nav.querySelectorAll("a[href^='#']"));
   const sections = navLinks.map(link => document.getElementById(link.hash.slice(1))).filter(Boolean);
   root.classList.add("js-ready");
+  if (theme) theme.hidden = false;
   menu.hidden = false;
+  function currentTheme() { return root.dataset.theme === "dark" ? "dark" : "light"; }
+  function updateTheme() {
+    if (!theme) return;
+    const current = currentTheme();
+    const next = current === "dark" ? "light" : "dark";
+    theme.dataset.next = next;
+    theme.querySelector(".theme-label").textContent = next === "light" ? "Light mode" : "Dark mode";
+    theme.setAttribute("aria-label", "Switch to " + next + " theme");
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.content = current === "dark" ? "#0c1420" : "#f7f9fc";
+  }
+  if (theme) theme.addEventListener("click", () => {
+    root.dataset.theme = currentTheme() === "dark" ? "light" : "dark";
+    try { localStorage.setItem("academic-theme", root.dataset.theme); } catch (_) {}
+    updateTheme();
+  });
   function headerOffset() {
     const rowHeight = Math.max(68, Math.ceil(header.getBoundingClientRect().height));
     if (!nav.classList.contains("is-open")) root.style.setProperty("--header-height", rowHeight + "px");
@@ -57,5 +75,5 @@
   if ("ResizeObserver" in window) new ResizeObserver(() => { headerOffset(); requestActive(); }).observe(header);
   const year = document.getElementById("year");
   if (year) year.textContent = new Date().getFullYear();
-  resize(); activeSection();
+  updateTheme(); resize(); activeSection();
 })();
